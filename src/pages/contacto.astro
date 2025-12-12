@@ -1,0 +1,337 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const subjects = [
+  { value: 'general', label: 'Consulta General' },
+  { value: 'proyecto', label: 'Propuesta de Proyecto' },
+  { value: 'colaboracion', label: 'Colaboración' },
+  { value: 'trabajo', label: 'Oportunidad Laboral' },
+];
+
+const socials = [
+  { icon: '🐙', name: 'GitHub', href: '#' },
+  { icon: '💼', name: 'LinkedIn', href: '#' },
+  { icon: '🐦', name: 'Twitter', href: '#' },
+  { icon: '📸', name: 'Instagram', href: '#' },
+  { icon: '🎨', name: 'ArtStation', href: '#' },
+  { icon: '▶️', name: 'YouTube', href: '#' },
+];
+---
+
+<Layout title="Contacto | Tu Nombre">
+  <Header currentTab="contacto" />
+  
+  <main class="main">
+    <section class="section-header">
+      <h1>✉️ Contacto</h1>
+      <p>¿Tienes un proyecto en mente? ¡Hablemos!</p>
+    </section>
+
+    <div class="contact-container">
+      <!-- Form -->
+      <div class="form-wrapper">
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name">Nombre</label>
+            <input type="text" id="name" name="name" placeholder="Tu nombre" required />
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="tu@email.com" required />
+          </div>
+          
+          <div class="form-group">
+            <label for="subject">Asunto</label>
+            <select id="subject" name="subject">
+              {subjects.map((s) => (
+                <option value={s.value}>{s.label}</option>
+              ))}
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="message">Mensaje</label>
+            <textarea id="message" name="message" rows="5" placeholder="Cuéntame sobre tu proyecto..." required></textarea>
+          </div>
+          
+          <button type="submit" class="btn-submit">
+            <span>Enviar Mensaje</span>
+            <span class="btn-icon">→</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Info -->
+      <div class="contact-info">
+        <div class="info-card">
+          <h3>UBICACIÓN</h3>
+          <p>Tu Ciudad, Tu País</p>
+        </div>
+        
+        <div class="info-card">
+          <h3>EMAIL</h3>
+          <a href="mailto:tu@email.com">tu@email.com</a>
+        </div>
+        
+        <div class="info-card">
+          <h3>DISPONIBILIDAD</h3>
+          <p class="availability">
+            <span class="status-dot"></span>
+            Disponible para proyectos
+          </p>
+        </div>
+
+        <!-- Socials -->
+        <div class="social-section">
+          <h3>SÍGUEME</h3>
+          <div class="social-grid">
+            {socials.map((s) => (
+              <a href={s.href} class="social-card" target="_blank" rel="noopener">
+                <span class="social-icon">{s.icon}</span>
+                <span>{s.name}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  const form = document.getElementById('contactForm');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('.btn-submit');
+    if (btn) {
+      btn.innerHTML = '<span>✓ ¡Mensaje Enviado!</span>';
+      btn.style.background = '#10b981';
+      form.reset();
+      setTimeout(() => {
+        btn.innerHTML = '<span>Enviar Mensaje</span><span class="btn-icon">→</span>';
+        btn.style.background = '';
+      }, 3000);
+    }
+  });
+</script>
+
+<style>
+  .main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-header p {
+    color: var(--text-secondary);
+  }
+
+  .contact-container {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2.5rem;
+  }
+
+  .form-wrapper {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 2rem;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-group label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 0.85rem 1rem;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: var(--transition);
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  }
+
+  .form-group select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='white' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+  }
+
+  .btn-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.9rem 1.5rem;
+    background: var(--accent);
+    border: none;
+    border-radius: var(--radius-sm);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: var(--transition);
+  }
+
+  .btn-submit:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+  }
+
+  .btn-icon {
+    transition: transform var(--transition);
+  }
+
+  .btn-submit:hover .btn-icon {
+    transform: translateX(4px);
+  }
+
+  /* Info */
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .info-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+  }
+
+  .info-card h3 {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.3rem;
+  }
+
+  .info-card p,
+  .info-card a {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+  }
+
+  .info-card a:hover {
+    color: var(--accent);
+  }
+
+  .availability {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  /* Socials */
+  .social-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .social-section h3 {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+  }
+
+  .social-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  .social-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.75rem 0.5rem;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    transition: var(--transition);
+  }
+
+  .social-card:hover {
+    background: rgba(59, 130, 246, 0.1);
+    border-color: var(--border-subtle);
+    color: var(--text-primary);
+  }
+
+  .social-icon {
+    font-size: 1.25rem;
+  }
+
+  @media (max-width: 768px) {
+    .contact-container {
+      grid-template-columns: 1fr;
+    }
+
+    .social-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

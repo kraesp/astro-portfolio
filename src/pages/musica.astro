@@ -1,0 +1,137 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const tracks = [
+  { title: 'Tema Principal', duration: '3:45', genre: 'Orquestal', hue: 320 },
+  { title: 'Batalla Épica', duration: '4:20', genre: 'Acción', hue: 340 },
+  { title: 'Ambiente Tranquilo', duration: '2:30', genre: 'Lo-Fi', hue: 290 },
+  { title: 'Chiptune Retro', duration: '3:15', genre: '8-bit', hue: 310 },
+  { title: 'Bosque Misterioso', duration: '5:00', genre: 'Ambiental', hue: 280 },
+];
+---
+
+<Layout title="Música | Tu Nombre" theme="music">
+  <Header currentTab="musica" />
+  
+  <main class="main">
+    <section class="section-header">
+      <h1>🎵 Música & Composición</h1>
+      <p>Soundtracks, efectos de sonido y composiciones originales</p>
+    </section>
+
+    <div class="tracks-list">
+      {tracks.map((track) => (
+        <div class="track-card">
+          <div class="track-art" style={`--hue: ${track.hue}`}>
+            <span>🎵</span>
+          </div>
+          <div class="track-info">
+            <h3>{track.title}</h3>
+            <p>{track.genre}</p>
+          </div>
+          <span class="track-duration">{track.duration}</span>
+          <button class="play-btn">▶</button>
+        </div>
+      ))}
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-header p {
+    color: var(--text-secondary);
+  }
+
+  .tracks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .track-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    transition: var(--transition);
+  }
+
+  .track-card:hover {
+    border-color: var(--accent);
+    transform: translateX(5px);
+  }
+
+  .track-art {
+    width: 50px;
+    height: 50px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, 
+      hsl(var(--hue), 50%, 25%),
+      hsl(calc(var(--hue) + 40), 50%, 35%)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .track-info {
+    flex: 1;
+  }
+
+  .track-info h3 {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .track-info p {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  .track-duration {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .play-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    font-size: 1rem;
+    transition: var(--transition);
+  }
+
+  .play-btn:hover {
+    background: var(--accent-hover);
+    transform: scale(1.1);
+  }
+</style>

@@ -1,0 +1,109 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const sprites = [
+  { title: 'Personaje Principal', tags: '32x32 | Animado', hue: 160 },
+  { title: 'Tileset Bosque', tags: '16x16 | Ambiente', hue: 120 },
+  { title: 'Enemigos', tags: '24x24 | Animado', hue: 180 },
+  { title: 'UI Pack', tags: 'Iconos | Botones', hue: 200 },
+  { title: 'Efectos VFX', tags: 'Partículas', hue: 140 },
+  { title: 'Items', tags: 'Objetos | Props', hue: 160 },
+];
+---
+
+<Layout title="Pixel Art | Tu Nombre" theme="pixel">
+  <Header currentTab="pixelart" />
+  
+  <main class="main">
+    <section class="section-header">
+      <h1>👾 Pixel Art</h1>
+      <p>Sprites, tilesets y arte retro para videojuegos</p>
+    </section>
+
+    <div class="pixel-grid">
+      {sprites.map((item) => (
+        <div class="pixel-card">
+          <div class="pixel-preview" style={`--hue: ${item.hue}`}>
+            <span>👾</span>
+          </div>
+          <div class="pixel-info">
+            <h3>{item.title}</h3>
+            <p>{item.tags}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-header p {
+    color: var(--text-secondary);
+  }
+
+  .pixel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .pixel-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: var(--transition);
+  }
+
+  .pixel-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-5px);
+  }
+
+  .pixel-preview {
+    height: 150px;
+    background: linear-gradient(135deg, 
+      hsl(var(--hue), 40%, 15%),
+      hsl(calc(var(--hue) + 30), 40%, 25%)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    image-rendering: pixelated;
+  }
+
+  .pixel-info {
+    padding: 1rem;
+  }
+
+  .pixel-info h3 {
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .pixel-info p {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+</style>

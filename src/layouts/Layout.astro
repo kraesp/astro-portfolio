@@ -1,0 +1,185 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  theme?: 'default' | 'arte' | 'pixel' | '3d' | 'music' | 'code';
+}
+
+const { 
+  title, 
+  description = "Portafolio creativo multidisciplinario",
+  theme = 'default'
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="es" data-theme={theme}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <title>{title}</title>
+</head>
+<body>
+  <div class="background-animation">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+  </div>
+  
+  <slot />
+</body>
+</html>
+
+<style is:global>
+  /* ========================================
+     BASE STYLES - Minimalist Dark
+     ======================================== */
+  :root {
+    --bg-dark: #0a0f1a;
+    --bg-card: rgba(15, 23, 42, 0.7);
+    --text-primary: #ffffff;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --transition: 0.3s ease;
+    
+    /* Default theme (blue) */
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --accent-light: #60a5fa;
+    --accent-glow: rgba(59, 130, 246, 0.3);
+  }
+
+  /* Arte Theme - Warm artistic colors */
+  [data-theme="arte"] {
+    --bg-dark: #1a0a08;
+    --bg-card: rgba(40, 15, 10, 0.7);
+    --accent: #e74c3c;
+    --accent-hover: #c0392b;
+    --accent-light: #f39c12;
+    --accent-glow: rgba(231, 76, 60, 0.3);
+    --border-subtle: rgba(231, 76, 60, 0.15);
+  }
+
+  /* Pixel Art Theme - Retro purple */
+  [data-theme="pixel"] {
+    --bg-dark: #0a050f;
+    --bg-card: rgba(20, 10, 30, 0.7);
+    --accent: #a855f7;
+    --accent-hover: #9333ea;
+    --accent-light: #c084fc;
+    --accent-glow: rgba(168, 85, 247, 0.3);
+    --border-subtle: rgba(168, 85, 247, 0.15);
+  }
+
+  /* 3D Theme - Cyan futuristic */
+  [data-theme="3d"] {
+    --bg-dark: #05101a;
+    --bg-card: rgba(5, 20, 35, 0.7);
+    --accent: #00d4ff;
+    --accent-hover: #00a8cc;
+    --accent-light: #7b2ff7;
+    --accent-glow: rgba(0, 212, 255, 0.3);
+    --border-subtle: rgba(0, 212, 255, 0.15);
+  }
+
+  /* Music Theme - Purple/pink wave */
+  [data-theme="music"] {
+    --bg-dark: #150a14;
+    --bg-card: rgba(30, 15, 25, 0.7);
+    --accent: #ff6b9d;
+    --accent-hover: #e91e63;
+    --accent-light: #f8a5c2;
+    --accent-glow: rgba(255, 107, 157, 0.3);
+    --border-subtle: rgba(255, 107, 157, 0.15);
+  }
+
+  /* Code Theme - Matrix green */
+  [data-theme="code"] {
+    --bg-dark: #050a05;
+    --bg-card: rgba(10, 20, 10, 0.7);
+    --accent: #00ff41;
+    --accent-hover: #00cc34;
+    --accent-light: #39ff14;
+    --accent-glow: rgba(0, 255, 65, 0.3);
+    --border-subtle: rgba(0, 255, 65, 0.15);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Outfit', -apple-system, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* Background Animation - Theme colored */
+  .background-animation {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+  }
+
+  .gradient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    transition: background 0.5s ease;
+  }
+
+  .orb-1 {
+    width: 500px;
+    height: 500px;
+    top: -150px;
+    right: -150px;
+    background: var(--accent);
+    opacity: 0.2;
+  }
+
+  .orb-2 {
+    width: 400px;
+    height: 400px;
+    bottom: -150px;
+    left: -150px;
+    background: var(--accent-hover);
+    opacity: 0.15;
+  }
+
+  .orb-3 {
+    width: 300px;
+    height: 300px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--accent-light);
+    opacity: 0.1;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    cursor: pointer;
+    font-family: inherit;
+  }
+</style>

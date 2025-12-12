@@ -1,0 +1,160 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const artworks = [
+  { title: 'Obra Principal', technique: 'Digital | 2024', size: 'large', hue: 0 },
+  { title: 'Ilustración 2', technique: 'Acuarela Digital | 2024', hue: 30 },
+  { title: 'Retrato', technique: 'Óleo Digital | 2023', hue: 280 },
+  { title: 'Paisaje', technique: 'Mixta | 2023', hue: 45 },
+  { title: 'Serie Abstracta', technique: 'Digital | 2024', size: 'wide', hue: 340 },
+];
+---
+
+<Layout title="Arte | Tu Nombre" theme="arte">
+  <Header currentTab="arte" />
+  
+  <main class="main">
+    <section class="section-header">
+      <h1>🎨 Arte Digital & Tradicional</h1>
+      <p>Explorando la expresión visual a través de diversos medios</p>
+    </section>
+
+    <div class="gallery-grid">
+      {artworks.map((art) => (
+        <div class:list={['gallery-item', art.size]}>
+          <div class="item-placeholder" style={`--hue: ${art.hue}`}>
+            <span>🖼️</span>
+            <p>{art.title}</p>
+          </div>
+          <div class="item-overlay">
+            <h3>{art.title}</h3>
+            <p>{art.technique}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-header p {
+    color: var(--text-secondary);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .gallery-item {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 1;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 2px solid transparent;
+  }
+
+  .gallery-item.large {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .gallery-item.wide {
+    grid-column: span 2;
+  }
+
+  .gallery-item:hover {
+    transform: scale(1.02);
+    border-color: var(--accent);
+  }
+
+  .item-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, 
+      hsl(var(--hue), 50%, 20%), 
+      hsl(calc(var(--hue) + 40), 50%, 30%)
+    );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .item-placeholder span {
+    font-size: 2.5rem;
+    opacity: 0.8;
+  }
+
+  .item-placeholder p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+  }
+
+  .item-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1.25rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+    transform: translateY(100%);
+    transition: var(--transition);
+  }
+
+  .gallery-item:hover .item-overlay {
+    transform: translateY(0);
+  }
+
+  .item-overlay h3 {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .item-overlay p {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 768px) {
+    .gallery-item.large,
+    .gallery-item.wide {
+      grid-column: span 1;
+      grid-row: span 1;
+    }
+
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

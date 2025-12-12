@@ -1,0 +1,167 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const projects = [
+  { 
+    title: 'Juego RPG en Godot', 
+    desc: 'RPG con combate por turnos y exploración',
+    tech: ['Godot', 'GDScript'],
+    hue: 120
+  },
+  { 
+    title: 'Portafolio Web', 
+    desc: 'Este mismo sitio, creado con Astro',
+    tech: ['Astro', 'CSS'],
+    hue: 140
+  },
+  { 
+    title: 'App de Productividad', 
+    desc: 'Gestor de tareas con Next.js',
+    tech: ['Next.js', 'React'],
+    hue: 100
+  },
+  { 
+    title: 'Bot de Discord', 
+    desc: 'Bot con comandos personalizados',
+    tech: ['Node.js', 'Discord.js'],
+    hue: 130
+  },
+];
+---
+
+<Layout title="Código | Tu Nombre" theme="code">
+  <Header currentTab="codigo" />
+  
+  <main class="main">
+    <section class="section-header">
+      <h1>💻 Programación</h1>
+      <p>Proyectos de desarrollo y código</p>
+    </section>
+
+    <div class="projects-grid">
+      {projects.map((proj) => (
+        <div class="project-card">
+          <div class="project-preview" style={`--hue: ${proj.hue}`}>
+            <span>💻</span>
+          </div>
+          <div class="project-content">
+            <h3>{proj.title}</h3>
+            <p>{proj.desc}</p>
+            <div class="tech-tags">
+              {proj.tech.map((t) => (
+                <span class="tech-tag">{t}</span>
+              ))}
+            </div>
+            <div class="project-links">
+              <a href="#" class="link">GitHub →</a>
+              <a href="#" class="link">Demo →</a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-header p {
+    color: var(--text-secondary);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: var(--transition);
+  }
+
+  .project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-5px);
+  }
+
+  .project-preview {
+    height: 140px;
+    background: linear-gradient(135deg, 
+      hsl(var(--hue), 60%, 15%),
+      hsl(calc(var(--hue) + 30), 50%, 25%)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+  }
+
+  .project-content {
+    padding: 1.25rem;
+  }
+
+  .project-content h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .project-content p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .tech-tags {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+
+  .tech-tag {
+    padding: 0.25rem 0.6rem;
+    background: rgba(59, 130, 246, 0.15);
+    border-radius: 50px;
+    font-size: 0.7rem;
+    color: var(--accent);
+  }
+
+  .project-links {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .link {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 500;
+    transition: var(--transition);
+  }
+
+  .link:hover {
+    text-decoration: underline;
+  }
+</style>

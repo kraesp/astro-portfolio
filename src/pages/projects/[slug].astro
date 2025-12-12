@@ -1,0 +1,911 @@
+---
+export function getStaticPaths() {
+  return [
+    { params: { slug: 'proyecto-1' } },
+    { params: { slug: 'proyecto-2' } },
+    { params: { slug: 'proyecto-3' } },
+  ];
+}
+
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+
+const { slug } = Astro.params;
+
+// Datos detallados de proyectos
+const projectsData = {
+  'proyecto-1': {
+    title: 'RPG Adventure',
+    tagline: 'Un RPG de acción con combate táctico y exploración de mazmorras',
+    status: 'En Progreso',
+    progress: 65,
+    theme: 'pixel',
+    emoji: '🎮',
+    tags: ['🎮 RPG', '🎨 Pixel Art', '🎵 Música Original', '💻 Godot'],
+    description: `
+      Un emocionante juego de rol con elementos roguelike donde cada partida es única. 
+      Combate por turnos estratégico, más de 50 enemigos diferentes, sistema de clases 
+      y habilidades, exploración de mazmorras procedurales y una historia envolvente.
+    `,
+    highlights: [
+      'Sistema de combate por turnos táctico',
+      'Más de 50 tipos de enemigos',
+      '12 clases jugables únicas',
+      'Mazmorras generadas proceduralmente',
+      'Sistema de crafting completo',
+      'Banda sonora original (15+ temas)',
+    ],
+    tech: [
+      { icon: '🎮', name: 'Godot 4.3', detail: 'Motor de juego' },
+      { icon: '📜', name: 'GDScript', detail: 'Lógica del juego' },
+      { icon: '🎨', name: 'Aseprite', detail: 'Sprites y animaciones' },
+      { icon: '🎵', name: 'FL Studio', detail: 'Composición musical' },
+      { icon: '🔊', name: 'Audacity', detail: 'Efectos de sonido' },
+    ],
+    timeline: [
+      { title: 'Concepto y GDD', date: 'Enero 2024', status: 'completed', desc: 'Documento de diseño completo' },
+      { title: 'Sistema de combate', date: 'Feb-Mar 2024', status: 'completed', desc: 'Combate por turnos funcional' },
+      { title: 'Arte y animaciones', date: 'Abril 2024', status: 'completed', desc: '200+ sprites creados' },
+      { title: 'Contenido principal', date: 'May-Jul 2024', status: 'current', desc: 'Niveles, enemigos, items' },
+      { title: 'Pulido y QA', date: 'Agosto 2024', status: 'pending', desc: 'Testing y balanceo' },
+      { title: 'Lanzamiento', date: 'Sep 2024', status: 'pending', desc: 'Release en itch.io' },
+    ],
+    features: [
+      { text: 'Sistema de combate por turnos', done: true },
+      { text: 'Sistema de clases y habilidades', done: true },
+      { text: 'Inventario y equipamiento', done: true },
+      { text: 'Generación procedural de niveles', done: true },
+      { text: 'Sistema de diálogos', done: true },
+      { text: 'Sistema de quests', done: false },
+      { text: 'Boss battles', done: false },
+      { text: 'New Game+', done: false },
+    ],
+    gallery: [
+      { title: 'Combate', hue: 280 },
+      { title: 'Exploración', hue: 200 },
+      { title: 'Menú de items', hue: 160 },
+      { title: 'Diálogos', hue: 45 },
+    ],
+    news: [
+      { date: '10 Dic 2024', category: 'update', title: 'Sistema de Quests', desc: 'Nueva mecánica de misiones secundarias implementada.' },
+      { date: '5 Dic 2024', category: 'devlog', title: 'Devlog #8: IA de Enemigos', desc: 'Explicación del sistema de comportamiento de enemigos.' },
+      { date: '28 Nov 2024', category: 'update', title: 'Nuevo Boss', desc: 'Añadido el tercer boss del juego con mecánicas únicas.' },
+    ],
+    links: {
+      demo: '#',
+      github: '#',
+      devlog: '#',
+    }
+  },
+  'proyecto-2': {
+    title: 'Portfolio Web',
+    tagline: 'Sitio web de portafolio personal creativo con temática dinámica',
+    status: 'Testing',
+    progress: 90,
+    theme: 'code',
+    emoji: '🌐',
+    tags: ['🌐 Web', '⚡ Astro', '🎨 CSS', '✨ Animaciones'],
+    description: `
+      Este mismo portafolio que estás viendo. Un sitio web moderno y minimalista 
+      con sistema de temas dinámicos por sección, animaciones fluidas y diseño responsive.
+    `,
+    highlights: [
+      'Temas de color por sección',
+      'Animaciones CSS suaves',
+      'Diseño totalmente responsive',
+      'Rendimiento optimizado con Astro',
+      'Componentes reutilizables',
+    ],
+    tech: [
+      { icon: '🚀', name: 'Astro', detail: 'Framework' },
+      { icon: '🎨', name: 'CSS Vanilla', detail: 'Estilos' },
+      { icon: '📱', name: 'Responsive', detail: 'Mobile-first' },
+    ],
+    timeline: [
+      { title: 'Diseño inicial', date: 'Nov 2024', status: 'completed', desc: 'Wireframes y mockups' },
+      { title: 'Desarrollo', date: 'Dic 2024', status: 'completed', desc: 'Implementación en Astro' },
+      { title: 'Testing', date: 'Dic 2024', status: 'current', desc: 'Pruebas cross-browser' },
+      { title: 'Deploy', date: 'Dic 2024', status: 'pending', desc: 'Publicación en Vercel' },
+    ],
+    features: [
+      { text: 'Navegación por pestañas', done: true },
+      { text: 'Temas dinámicos', done: true },
+      { text: 'Formulario de contacto', done: true },
+      { text: 'Páginas de proyectos', done: true },
+      { text: 'Blog integrado', done: false },
+    ],
+    gallery: [],
+    news: [
+      { date: '12 Dic 2024', category: 'update', title: 'Migración a Astro', desc: 'Portafolio convertido de HTML estático a Astro.' },
+    ],
+    links: { github: '#' }
+  },
+  'proyecto-3': {
+    title: 'Music Visualizer',
+    tagline: 'Visualizador de audio en tiempo real con efectos reactivos',
+    status: 'Planificación',
+    progress: 15,
+    theme: 'music',
+    emoji: '🎵',
+    tags: ['🎵 Audio', '✨ WebGL', '🎨 Efectos Visuales'],
+    description: `
+      Un visualizador de música en tiempo real que reacciona al audio con 
+      efectos visuales impresionantes. Múltiples modos de visualización, 
+      personalización de colores y compatibilidad con archivos locales y streaming.
+    `,
+    highlights: [
+      'Análisis de audio en tiempo real',
+      'Múltiples modos de visualización',
+      'Integración con Spotify (planeado)',
+      'Efectos WebGL',
+    ],
+    tech: [
+      { icon: '🌐', name: 'Web Audio API', detail: 'Análisis de audio' },
+      { icon: '🎨', name: 'Three.js', detail: 'Gráficos 3D' },
+      { icon: '⚡', name: 'React', detail: 'UI Framework' },
+    ],
+    timeline: [
+      { title: 'Investigación', date: 'Dic 2024', status: 'current', desc: 'Estudio de Web Audio API' },
+      { title: 'Prototipo', date: 'Ene 2025', status: 'pending', desc: 'MVP básico' },
+      { title: 'Efectos', date: 'Feb 2025', status: 'pending', desc: 'Visualizaciones avanzadas' },
+    ],
+    features: [
+      { text: 'Análisis de frecuencias', done: false },
+      { text: 'Modo barras clásico', done: false },
+      { text: 'Modo ondas', done: false },
+      { text: 'Modo partículas', done: false },
+    ],
+    gallery: [],
+    news: [],
+    links: {}
+  },
+};
+
+const project = projectsData[slug] || projectsData['proyecto-1'];
+const completedFeatures = project.features.filter(f => f.done).length;
+const totalFeatures = project.features.length;
+---
+
+<Layout title={`${project.title} | Tu Nombre`} theme={project.theme}>
+  <header class="project-header">
+    <a href="/" class="back-btn">
+      <span>←</span>
+      <span class="back-text">Volver al Portafolio</span>
+    </a>
+    <div class="status-badge" data-status={project.status.toLowerCase().replace(' ', '-')}>
+      <span class="status-dot"></span>
+      {project.status}
+    </div>
+  </header>
+  
+  <main class="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-emoji">{project.emoji}</span>
+        <h1>{project.title}</h1>
+        <p class="tagline">{project.tagline}</p>
+        <div class="tags">
+          {project.tags.map((tag) => <span class="tag">{tag}</span>)}
+        </div>
+        
+        <div class="progress-container">
+          <div class="progress-header">
+            <span>Progreso General</span>
+            <span class="progress-value">{project.progress}%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style={`--progress: ${project.progress}%`}></div>
+          </div>
+          <div class="progress-meta">
+            <span>✓ {completedFeatures}/{totalFeatures} características completadas</span>
+          </div>
+        </div>
+        
+        {Object.keys(project.links).length > 0 && (
+          <div class="hero-links">
+            {project.links.demo && <a href={project.links.demo} class="link-btn primary">🎮 Ver Demo</a>}
+            {project.links.github && <a href={project.links.github} class="link-btn">🐙 GitHub</a>}
+            {project.links.devlog && <a href={project.links.devlog} class="link-btn">📝 Devlog</a>}
+          </div>
+        )}
+      </div>
+      
+      <div class="hero-visual">
+        <div class="visual-placeholder">
+          <span>{project.emoji}</span>
+          <p>Preview del Proyecto</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section">
+      <h2>📝 Sobre el Proyecto</h2>
+      <p class="description">{project.description}</p>
+      
+      {project.highlights.length > 0 && (
+        <div class="highlights">
+          <h3>Características Destacadas</h3>
+          <ul class="highlights-list">
+            {project.highlights.map((h) => <li>✦ {h}</li>)}
+          </ul>
+        </div>
+      )}
+    </section>
+
+    <!-- Tech & Timeline Grid -->
+    <div class="two-col-grid">
+      <!-- Tech Stack -->
+      <section class="section card">
+        <h2>🛠️ Stack Tecnológico</h2>
+        <div class="tech-grid">
+          {project.tech.map((t) => (
+            <div class="tech-item">
+              <span class="tech-icon">{t.icon}</span>
+              <div>
+                <strong>{t.name}</strong>
+                <small>{t.detail}</small>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="section card">
+        <h2>✨ Funcionalidades</h2>
+        <div class="features-progress">
+          <div class="features-bar">
+            <div class="features-fill" style={`--progress: ${(completedFeatures/totalFeatures)*100}%`}></div>
+          </div>
+          <span>{completedFeatures} de {totalFeatures} completadas</span>
+        </div>
+        <ul class="features-list">
+          {project.features.map((f) => (
+            <li class:list={{ done: f.done }}>
+              <span class="check">{f.done ? '✓' : '○'}</span>
+              {f.text}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+
+    <!-- Timeline -->
+    <section class="section">
+      <h2>📅 Roadmap del Proyecto</h2>
+      <div class="timeline">
+        {project.timeline.map((item) => (
+          <div class:list={['timeline-item', item.status]}>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <strong>{item.title}</strong>
+                <span class="timeline-date">{item.date}</span>
+              </div>
+              <p>{item.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    {project.gallery.length > 0 && (
+      <section class="section">
+        <h2>🖼️ Galería</h2>
+        <div class="gallery-grid">
+          {project.gallery.map((img) => (
+            <div class="gallery-item" style={`--hue: ${img.hue}`}>
+              <span>📷</span>
+              <p>{img.title}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- News -->
+    {project.news.length > 0 && (
+      <section class="section">
+        <h2>📰 Últimas Noticias</h2>
+        <div class="news-grid">
+          {project.news.map((item) => (
+            <article class="news-card">
+              <div class="news-header">
+                <span class:list={['news-tag', item.category]}>{item.category}</span>
+                <span class="news-date">{item.date}</span>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- CTA -->
+    <section class="cta">
+      <h2>¿Te interesa este proyecto?</h2>
+      <p>Si quieres saber más o colaborar, ¡no dudes en contactarme!</p>
+      <a href="/contacto" class="cta-btn">💬 Contáctame</a>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  /* Header */
+  .project-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 2rem;
+    background: rgba(10, 10, 20, 0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .back-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 50px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    transition: var(--transition);
+  }
+
+  .back-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .status-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    background: rgba(var(--accent), 0.1);
+    border: 1px solid var(--accent);
+    border-radius: 50px;
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* Main */
+  .main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    padding: 2rem 0 3rem;
+  }
+
+  .hero-emoji {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-content h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .tagline {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: 1.25rem;
+    line-height: 1.5;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .tag {
+    padding: 0.35rem 0.7rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-subtle);
+    border-radius: 50px;
+    font-size: 0.75rem;
+    color: var(--accent);
+  }
+
+  .progress-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .progress-value {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .progress-bar {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: var(--progress);
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    border-radius: 4px;
+  }
+
+  .progress-meta {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .hero-links {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .link-btn {
+    padding: 0.6rem 1.25rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: var(--transition);
+  }
+
+  .link-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .link-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  .link-btn.primary:hover {
+    background: var(--accent-hover);
+  }
+
+  .hero-visual {
+    aspect-ratio: 16/10;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 2px solid var(--border-subtle);
+  }
+
+  .visual-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(var(--accent), 0.1), rgba(var(--accent-light), 0.05));
+    background: var(--bg-card);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .visual-placeholder span {
+    font-size: 4rem;
+    opacity: 0.6;
+  }
+
+  .visual-placeholder p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  /* Sections */
+  .section {
+    margin-bottom: 3rem;
+  }
+
+  .section h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: var(--accent);
+  }
+
+  .section.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+  }
+
+  .description {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    font-size: 1rem;
+    max-width: 700px;
+  }
+
+  .highlights {
+    margin-top: 1.5rem;
+  }
+
+  .highlights h3 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    color: var(--text-secondary);
+  }
+
+  .highlights-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.5rem;
+  }
+
+  .highlights-list li {
+    padding: 0.5rem 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+
+  /* Two Column Grid */
+  .two-col-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  /* Tech */
+  .tech-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .tech-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: var(--radius-sm);
+  }
+
+  .tech-icon {
+    font-size: 1.5rem;
+  }
+
+  .tech-item strong {
+    display: block;
+    font-size: 0.9rem;
+  }
+
+  .tech-item small {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+  }
+
+  /* Features */
+  .features-progress {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .features-bar {
+    flex: 1;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .features-fill {
+    height: 100%;
+    width: var(--progress);
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  .features-list {
+    list-style: none;
+  }
+
+  .features-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .features-list li.done {
+    color: var(--text-secondary);
+  }
+
+  .features-list li.done .check {
+    color: var(--accent);
+  }
+
+  .features-list li:last-child {
+    border-bottom: none;
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 1.5rem;
+    opacity: 0.4;
+  }
+
+  .timeline-item.completed,
+  .timeline-item.current {
+    opacity: 1;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -2rem;
+    top: 2px;
+    width: 14px;
+    height: 14px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .timeline-item.completed .timeline-dot {
+    background: #10b981;
+    border-color: #10b981;
+  }
+
+  .timeline-item.current .timeline-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  .timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-header strong {
+    font-size: 0.95rem;
+  }
+
+  .timeline-date {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .timeline-content p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  /* Gallery */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+
+  .gallery-item {
+    aspect-ratio: 16/10;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, 
+      hsl(var(--hue), 40%, 15%), 
+      hsl(calc(var(--hue) + 30), 40%, 25%)
+    );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    border: 1px solid var(--border-subtle);
+    transition: var(--transition);
+    cursor: pointer;
+  }
+
+  .gallery-item:hover {
+    transform: scale(1.03);
+    border-color: var(--accent);
+  }
+
+  .gallery-item span {
+    font-size: 2rem;
+    opacity: 0.6;
+  }
+
+  .gallery-item p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  /* News */
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .news-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    transition: var(--transition);
+  }
+
+  .news-card:hover {
+    border-color: var(--accent);
+  }
+
+  .news-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+  }
+
+  .news-tag {
+    font-size: 0.65rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 50px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .news-tag.update {
+    background: rgba(59, 130, 246, 0.15);
+    color: #3b82f6;
+  }
+
+  .news-tag.devlog {
+    background: rgba(168, 85, 247, 0.15);
+    color: #a855f7;
+  }
+
+  .news-date {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+
+  .news-card h3 {
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .news-card p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+  }
+
+  /* CTA */
+  .cta {
+    text-align: center;
+    padding: 2.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+  }
+
+  .cta h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .cta p {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    background: var(--accent);
+    border-radius: var(--radius-md);
+    color: white;
+    font-weight: 600;
+    transition: var(--transition);
+  }
+
+  .cta-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+      order: -1;
+      max-height: 200px;
+    }
+
+    .two-col-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .back-text {
+      display: none;
+    }
+
+    .hero-content h1 {
+      font-size: 2rem;
+    }
+  }
+</style>

@@ -1,0 +1,106 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const models = [
+  { title: 'Personaje Low-Poly', info: 'Blender | 2.5k Tris', hue: 190 },
+  { title: 'Vehículo Sci-Fi', info: 'Maya | Hard Surface', hue: 200 },
+  { title: 'Ambiente Interior', info: 'Blender | Eevee', hue: 270 },
+  { title: 'Props Pack', info: 'Blender | Game Ready', hue: 180 },
+];
+---
+
+<Layout title="Modelado 3D | Tu Nombre" theme="3d">
+  <Header currentTab="3d" />
+  
+  <main class="main">
+    <section class="section-header">
+      <h1>🧊 Modelado 3D</h1>
+      <p>Modelos, renders y ambientes tridimensionales</p>
+    </section>
+
+    <div class="model-grid">
+      {models.map((item) => (
+        <div class="model-card">
+          <div class="model-preview" style={`--hue: ${item.hue}`}>
+            <span>🧊</span>
+          </div>
+          <div class="model-info">
+            <h3>{item.title}</h3>
+            <p>{item.info}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-header p {
+    color: var(--text-secondary);
+  }
+
+  .model-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .model-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: var(--transition);
+  }
+
+  .model-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-5px);
+  }
+
+  .model-preview {
+    height: 200px;
+    background: linear-gradient(135deg, 
+      hsl(var(--hue), 50%, 15%),
+      hsl(calc(var(--hue) + 40), 60%, 25%)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+  }
+
+  .model-info {
+    padding: 1.25rem;
+  }
+
+  .model-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .model-info p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+</style>

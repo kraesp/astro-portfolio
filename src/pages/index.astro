@@ -1,0 +1,474 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const stats = [
+  { number: '50+', label: 'Proyectos' },
+  { number: '5+', label: 'Años' },
+  { number: '20+', label: 'Clientes' },
+  { number: '∞', label: 'Creatividad' },
+];
+
+const featured = [
+  { icon: '🎨', title: 'Arte Digital', desc: 'Ilustraciones digitales', href: '/arte' },
+  { icon: '👾', title: 'Pixel Art', desc: 'Sprites retro', href: '/pixelart' },
+  { icon: '🧊', title: 'Modelado 3D', desc: 'Modelos y renders', href: '/3d' },
+  { icon: '🎵', title: 'Música', desc: 'Composiciones', href: '/musica' },
+  { icon: '💻', title: 'Código', desc: 'Apps y juegos', href: '/codigo' },
+];
+
+const activeProjects = [
+  { 
+    title: 'Proyecto 1', 
+    desc: 'Descripción del proyecto activo',
+    progress: 65,
+    status: 'En Progreso',
+    tags: ['🎮 Juego', '🎨 Arte'],
+    href: '/projects/proyecto-1'
+  },
+  { 
+    title: 'Proyecto 2', 
+    desc: 'Segundo proyecto en desarrollo',
+    progress: 30,
+    status: 'Planificación',
+    statusType: 'planning',
+    tags: ['🌐 Web'],
+    href: '/projects/proyecto-2'
+  },
+];
+---
+
+<Layout title="Tu Nombre | Portafolio Creativo">
+  <Header currentTab="inicio" />
+  
+  <main class="main">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-avatar">
+        <span>👤</span>
+      </div>
+      <div class="hero-info">
+        <h1>Tu Nombre Aquí</h1>
+        <p class="subtitle">ARTISTA DIGITAL • DESARROLLADOR • COMPOSITOR</p>
+        <p class="bio">
+          Creador multidisciplinario apasionado por fusionar arte y tecnología. 
+          Mi trabajo abarca ilustración digital, videojuegos, música y modelado 3D.
+        </p>
+        <div class="cta-buttons">
+          <a href="/contacto" class="btn-primary">Contáctame</a>
+          <a href="/arte" class="btn-secondary">Ver Portafolio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-grid">
+      {stats.map((stat) => (
+        <div class="stat-item">
+          <span class="stat-number">{stat.number}</span>
+          <span class="stat-label">{stat.label}</span>
+        </div>
+      ))}
+    </section>
+
+    <!-- Active Projects -->
+    <section class="active-projects">
+      <div class="section-badge">🔥 EN DESARROLLO</div>
+      <h2>Proyectos Activos</h2>
+      <p class="section-desc">Lo que estoy creando actualmente</p>
+      
+      <div class="projects-grid">
+        {activeProjects.map((project) => (
+          <a href={project.href} class="project-card">
+            <div class="project-status" data-type={project.statusType || 'active'}>
+              <span class="status-dot"></span>
+              <span>{project.status}</span>
+            </div>
+            <div class="project-thumbnail">
+              <span>🎮</span>
+            </div>
+            <div class="project-details">
+              <h3>{project.title}</h3>
+              <p>{project.desc}</p>
+              <div class="progress-bar">
+                <div class="progress-fill" style={`--progress: ${project.progress}%`}></div>
+              </div>
+              <span class="progress-text">{project.progress}% completado</span>
+              <div class="project-tags">
+                {project.tags.map((tag) => (
+                  <span class="tag">{tag}</span>
+                ))}
+              </div>
+            </div>
+            <div class="project-arrow">→</div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Featured Works -->
+    <section class="featured">
+      <h2>Trabajos Destacados</h2>
+      <div class="featured-grid">
+        {featured.map((item) => (
+          <a href={item.href} class="featured-card">
+            <span class="featured-icon">{item.icon}</span>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 3rem;
+    align-items: center;
+    padding: 3rem 0;
+  }
+
+  .hero-avatar {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    box-shadow: 0 0 0 3px var(--accent);
+  }
+
+  .hero-info h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitle {
+    color: var(--accent);
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  .bio {
+    color: var(--text-secondary);
+    max-width: 500px;
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .btn-primary, .btn-secondary {
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    transition: var(--transition);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Stats */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin: 3rem 0;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 1.25rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  .stat-number {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .stat-label {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  /* Active Projects */
+  .active-projects {
+    text-align: center;
+    margin: 4rem 0;
+  }
+
+  .section-badge {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    background: rgba(255, 107, 107, 0.15);
+    border: 1px solid rgba(255, 107, 107, 0.3);
+    border-radius: 50px;
+    color: #ff6b6b;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .active-projects h2 {
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-desc {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    text-align: left;
+  }
+
+  .project-card {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: var(--transition);
+  }
+
+  .project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-5px);
+  }
+
+  .project-status {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.6rem;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 50px;
+    font-size: 0.7rem;
+    color: #10b981;
+    z-index: 2;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    background: #10b981;
+    border-radius: 50%;
+  }
+
+  .project-status[data-type="planning"] {
+    color: #ffa502;
+  }
+
+  .project-status[data-type="planning"] .status-dot {
+    background: #ffa502;
+  }
+
+  .project-thumbnail {
+    height: 140px;
+    background: linear-gradient(135deg, #1e293b, #334155);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+  }
+
+  .project-details {
+    padding: 1.25rem;
+  }
+
+  .project-details h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .project-details > p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    margin-bottom: 0.3rem;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: var(--progress);
+    background: linear-gradient(90deg, #ff6b6b, #ffa502);
+    border-radius: 2px;
+  }
+
+  .progress-text {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+
+  .project-tags {
+    display: flex;
+    gap: 0.3rem;
+    margin-top: 0.75rem;
+  }
+
+  .tag {
+    padding: 0.2rem 0.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50px;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+  }
+
+  .project-arrow {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    width: 32px;
+    height: 32px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: var(--transition);
+  }
+
+  .project-card:hover .project-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Featured */
+  .featured {
+    margin: 4rem 0;
+  }
+
+  .featured h2 {
+    text-align: center;
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+  }
+
+  .featured-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+
+  .featured-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    text-align: center;
+    transition: var(--transition);
+  }
+
+  .featured-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-5px);
+  }
+
+  .featured-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .featured-card h3 {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .featured-card p {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero {
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: 2rem;
+    }
+
+    .hero-avatar {
+      margin: 0 auto;
+      width: 130px;
+      height: 130px;
+      font-size: 3rem;
+    }
+
+    .hero-info h1 {
+      font-size: 1.8rem;
+    }
+
+    .bio {
+      margin: 0 auto 1.5rem;
+    }
+
+    .cta-buttons {
+      justify-content: center;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
